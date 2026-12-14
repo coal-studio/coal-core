@@ -324,6 +324,7 @@ void CoalAccount::setChosenPlatform(const QString &platform)
 	config_set_string(Cfg(), kSection, "StreamPlatform", platform.toUtf8().constData());
 	config_save_safe(Cfg(), "tmp", nullptr);
 	ApplyStreamTarget();
+	emit accountChanged(); // the chat panel, viewer pills and menus follow the platform Go Live now uses
 }
 
 QString CoalAccount::effectivePlatform() const
