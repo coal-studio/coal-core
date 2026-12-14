@@ -87,12 +87,12 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force "$stage\engine" | Out-Null
 robocopy (Join-Path $Source 'Coal') "$stage\Coal" /MIR /XF *.pdb /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Fail "Couldn't copy the app (robocopy $LASTEXITCODE)." }
-foreach ($d in 'engine', 'clips', 'public', 'node_modules') {
+# The AI clipper (scripts/clip-test.mjs, clips/) is NOT shipped: Coal Hub downloads it after sign-in.
+foreach ($d in 'engine', 'public', 'node_modules') {
     robocopy (Join-Path $Website $d) "$stage\engine\$d" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { Fail "Couldn't copy $d (robocopy $LASTEXITCODE)." }
 }
-New-Item -ItemType Directory -Force "$stage\engine\scripts", "$stage\engine\tools" | Out-Null
-Copy-Item (Join-Path $Website 'scripts\clip-test.mjs') "$stage\engine\scripts\"
+New-Item -ItemType Directory -Force "$stage\engine\tools" | Out-Null
 if (Test-Path (Join-Path $Website 'tools\yt-dlp.exe')) { Copy-Item (Join-Path $Website 'tools\yt-dlp.exe') "$stage\engine\tools\" }
 Copy-Item (Join-Path $Website 'package.json') "$stage\engine\"
 Copy-Item (Get-Command node).Source "$stage\engine\node.exe"
