@@ -1,0 +1,1400 @@
+/* ------------------------------------------------------------------------- *
+ * Coal - Molten                                                             *
+ *                                                                           *
+ * Default theme for Coal. Charcoal-black surfaces with molten orange        *
+ * accents. Built as a variant of OBS's Yami base theme, so every widget     *
+ * OBS ships stays covered; this file only overrides colors and adds a few   *
+ * Coal-specific rules at the end.                                           *
+ * ------------------------------------------------------------------------- */
+
+@OBSThemeMeta {
+    name: 'Molten';
+    id: 'gg.coal.Molten';
+    extends: 'com.obsproject.Yami';
+    author: 'Coal';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Sharp edges everywhere */
+    --border_radius: 0px;
+    --border_radius_small: 0px;
+    --border_radius_large: 0px;
+    --toggle_radius: 0px;
+
+    /* Charcoal ramp (warm blacks, lightest to darkest) */
+    --grey1: #6B5D53;
+    --grey2: #54493F;
+    --grey3: #40372F;
+    --grey4: #322B25;
+    --grey5: #2A2420;
+    --grey6: #201C19;
+    --grey7: #181513;
+    --grey8: #0F0D0C;
+
+    /* Molten orange ramp */
+    --molten1: #FF9A5C;
+    --molten2: #FF7A2E;
+    --molten3: #F2600F;
+    --molten4: #C94B08;
+    --molten5: #9A3A08;
+    --molten6: #6B2806;
+
+    --bg_window: var(--grey7);
+    --bg_base: var(--grey6);
+    --bg_preview: #0A0908;
+
+    --primary: var(--molten4);
+    --primary_light: var(--molten3);
+    --primary_lighter: var(--molten2);
+    --primary_dark: var(--molten5);
+    --primary_darker: var(--molten6);
+
+    --text: #F4EEE9;
+    --text_light: #FFFFFF;
+    --text_muted: #A8998D;
+
+    --highlight_color: var(--molten2);
+
+    --border_color: var(--grey4);
+    --border_radius: 6px;
+    --border_radius_small: 4px;
+    --border_radius_large: 9px;
+
+    --input_bg: var(--grey5);
+    --input_bg_hover: var(--grey4);
+    --input_bg_focus: var(--grey7);
+    --input_border: var(--grey3);
+    --input_border_hover: var(--grey1);
+    --input_border_focus: var(--molten3);
+
+    --list_item_bg_selected: var(--molten5);
+    --list_item_bg_hover: var(--grey4);
+
+    --button_bg: var(--grey5);
+    --button_bg_hover: var(--grey4);
+    --button_bg_down: var(--grey7);
+    --button_bg_disabled: var(--grey6);
+    --button_border: var(--grey4);
+    --button_border_hover: var(--molten4);
+    --button_border_focus: var(--molten3);
+
+    --button_bg_red: var(--molten3);
+    --button_bg_red_hover: var(--molten2);
+    --button_bg_red_down: var(--molten4);
+
+    --tab_bg_down: var(--molten5);
+    --tab_border_hover: var(--molten4);
+    --tab_border_focus: var(--molten3);
+    --tab_border_selected: var(--molten3);
+
+    --scrollbar_handle: var(--grey4);
+    --scrollbar_bg: var(--grey7);
+    --scrollbar_hover: var(--molten5);
+    --scrollbar_down: var(--molten4);
+    --scrollbar_border: var(--grey6);
+
+    --separator_hover: var(--molten2);
+
+    --palette_link: var(--molten2);
+    --palette_linkVisited: var(--molten1);
+}
+
+/* ---- Coal-specific rules ------------------------------------------------ */
+
+QMainWindow,
+QDialog {
+    background-color: var(--bg_window);
+}
+
+QMenuBar {
+    background-color: var(--grey8);
+    border-bottom: 1px solid var(--grey5);
+}
+
+QMenuBar::item:selected,
+QMenu::item:selected {
+    background-color: var(--molten5);
+}
+
+QMenu {
+    background-color: var(--grey6);
+    border: 1px solid var(--grey4);
+}
+
+QMenu::separator {
+    background-color: var(--grey4);
+}
+
+/* Dock headers: dark strip with an orange underline */
+QDockWidget::title {
+    background-color: var(--grey6);
+    border-bottom: 2px solid var(--molten5);
+}
+
+QDockWidget::close-button:hover,
+QDockWidget::float-button:hover {
+    background: var(--molten5);
+}
+
+/* Preview frame */
+OBSQTDisplay {
+    qproperty-displayBackgroundColor: #0A0908;
+}
+
+/* Sliders and volume meters pick up the molten accent */
+QSlider::sub-page:horizontal {
+    background-color: var(--molten3);
+}
+
+QSlider::handle:horizontal:hover {
+    background-color: var(--molten2);
+}
+
+/* Main control buttons: "Start streaming" reads as the hero action */
+#streamButton {
+    background-color: var(--molten4);
+    border-color: var(--molten3);
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+#streamButton:hover {
+    background-color: var(--molten3);
+    border-color: var(--molten2);
+}
+
+/* Active (live / recording / replay) state glows molten */
+#streamButton:!hover:!pressed.state-active,
+#recordButton:!hover:!pressed.state-active,
+#pauseRecordButton:!hover:!pressed.state-active,
+#replayBufferButton:!hover:!pressed.state-active,
+#virtualCamButton:!hover:!pressed.state-active,
+#modeSwitch:!hover:!pressed.state-active,
+#broadcastButton:!hover:!pressed.state-active {
+    background: var(--molten3);
+    border-color: var(--molten2);
+}
+
+#streamButton:hover:!pressed.state-active,
+#recordButton:hover:!pressed.state-active,
+#pauseRecordButton:hover:!pressed.state-active,
+#replayBufferButton:hover:!pressed.state-active,
+#virtualCamButton:hover:!pressed.state-active,
+#modeSwitch:hover:!pressed.state-active,
+#broadcastButton:hover:!pressed.state-active {
+    background: var(--molten2);
+}
+
+#streamButton:pressed.state-active,
+#recordButton:pressed.state-active,
+#pauseRecordButton:pressed.state-active,
+#replayBufferButton:pressed.state-active,
+#virtualCamButton:pressed.state-active,
+#modeSwitch:pressed.state-active,
+#broadcastButton:pressed.state-active {
+    background: var(--molten4);
+}
+
+/* Scene and source lists */
+SceneTree::item:selected,
+SourceTree::item:selected {
+    background-color: var(--molten5);
+}
+
+.list-grid SceneTree::item:selected,
+.list-grid SceneTree::item:checked {
+    background-color: var(--molten4);
+}
+
+.list-grid SceneTree::item:hover {
+    background-color: var(--molten6);
+}
+
+/* Tabs */
+QTabBar::tab:selected {
+    border-bottom: 2px solid var(--molten3);
+}
+
+/* Toggles */
+idian--ToggleSwitch {
+    qproperty-background_checked: var(--molten4);
+    qproperty-background_checked_hover: var(--molten3);
+}
+
+/* Add Source dialog */
+SourceSelectButton QPushButton:checked {
+    background: var(--molten5);
+    border-color: var(--molten3);
+}
+
+/* ---- Coal layout: left navigation bar --------------------------------- */
+QToolBar#coalNav {
+    background-color: var(--grey8);
+    border: none;
+    border-right: 1px solid var(--grey5);
+    padding: 8px 4px;
+    spacing: 6px;
+}
+
+QToolBar#coalNav QToolButton {
+    background: transparent;
+    border: none;
+    border-radius: 0px;
+    color: var(--text_muted);
+    padding: 8px 4px;
+    min-width: 64px;
+    font-size: 11px;
+}
+
+QToolBar#coalNav QToolButton:hover {
+    background-color: var(--grey5);
+    color: var(--text);
+}
+
+QToolBar#coalNav QToolButton:checked {
+    background-color: var(--molten6);
+    color: #FFFFFF;
+    border-left: 3px solid var(--molten2);
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
+/* ---- Coal layout: footer bar ------------------------------------------ */
+QToolBar#coalFooter {
+    background-color: var(--grey8);
+    border: none;
+    border-top: 1px solid var(--grey5);
+    padding: 6px 12px;
+    spacing: 10px;
+}
+
+#coalRecordButton {
+    background-color: var(--grey5);
+    border: 1px solid var(--grey3);
+    border-radius: 0px;
+    padding: 8px 22px;
+    font-weight: bold;
+}
+
+#coalRecordButton:hover {
+    border-color: var(--molten3);
+}
+
+#coalGoLiveButton {
+    background-color: var(--molten3);
+    border: 1px solid var(--molten2);
+    border-radius: 0px;
+    color: #FFFFFF;
+    padding: 8px 36px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#coalGoLiveButton:hover {
+    background-color: var(--molten2);
+}
+
+#coalGoLiveButton[live="true"] {
+    background-color: var(--grey4);
+    border-color: var(--molten3);
+    color: var(--molten1);
+}
+
+/* ---- Coal layout: chat panel ------------------------------------------ */
+#coalChatPanel {
+    background-color: var(--grey7);
+}
+
+#coalChatTitle {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+#coalChatBody {
+    color: var(--text_muted);
+}
+
+#coalConnectButton {
+    background-color: var(--molten4);
+    border: 1px solid var(--molten3);
+    border-radius: 0px;
+    color: #FFFFFF;
+    padding: 7px 18px;
+    font-weight: bold;
+}
+
+#coalConnectButton:hover {
+    background-color: var(--molten3);
+}
+
+#coalChatError {
+    color: var(--molten1);
+}
+
+#coalChatHeader {
+    background-color: var(--grey6);
+    border-bottom: 1px solid var(--grey5);
+}
+
+#coalChatChannelLabel {
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* ---- Coal: Clip It ----------------------------------------------------- */
+#coalClipButton {
+    background-color: var(--grey5);
+    border: 1px solid var(--molten4);
+    border-radius: 0px;
+    color: var(--molten1);
+    padding: 8px 22px;
+    font-weight: bold;
+}
+
+#coalClipButton:hover {
+    background-color: var(--molten6);
+    border-color: var(--molten2);
+}
+
+#coalClipButton[armed="true"] {
+    background-color: var(--molten5);
+    border-color: var(--molten2);
+    color: #FFFFFF;
+}
+
+/* Coal: audio mixer sections */
+QLabel#coalMixerHeaderMic,
+QLabel#coalMixerHeader {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 8px 10px 2px 10px;
+    color: var(--text_muted);
+}
+
+QLabel#coalMixerHeaderMic {
+    color: var(--molten2);
+}
+
+QFrame#coalMixerSection {
+    border: none;
+    background: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Coal: clean, minimal audio mixer
+   ------------------------------------------------------------------ */
+#stackedMixerArea VolumeControl,
+#stackedMixerArea VolumeMeter,
+#stackedMixerArea VolumeControl.volume-inactive,
+#stackedMixerArea VolumeControl.volume-inactive VolumeMeter {
+    background: transparent;
+}
+
+#hVolumeWidgets VolumeControl {
+    border: none;
+    padding: 2px 6px;
+}
+
+#vVolumeWidgets VolumeControl {
+    border: none;
+}
+
+/* no "Active" / "Pinned" badges */
+#stackedMixerArea VolumeControl .mixer-category,
+#stackedMixerArea VolumeControl.volume-pinned .mixer-category,
+#stackedMixerArea VolumeControl.volume-hidden .mixer-category,
+#stackedMixerArea VolumeControl.volume-unassigned .mixer-category,
+#stackedMixerArea VolumeControl.volume-inactive .mixer-category,
+#stackedMixerArea VolumeControl.volume-preview .mixer-category {
+    background: transparent;
+    color: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+    min-height: 0px;
+    max-height: 0px;
+    font-size: 1px;
+}
+
+/* level bar: one accent color, no tick marks or dB scale */
+#stackedMixerArea VolumeMeter {
+    font-size: 1px;
+    color: transparent;
+    qproperty-backgroundNominalColor: #2A2320;
+    qproperty-backgroundWarningColor: #2A2320;
+    qproperty-backgroundErrorColor: #331D1B;
+    qproperty-foregroundNominalColor: #FF8A3D;
+    qproperty-foregroundWarningColor: #FFC14D;
+    qproperty-foregroundErrorColor: #FF4D4D;
+    qproperty-magnitudeColor: rgba(0, 0, 0, 0);
+    qproperty-majorTickColor: rgba(0, 0, 0, 0);
+    qproperty-minorTickColor: rgba(0, 0, 0, 0);
+    qproperty-backgroundNominalColorDisabled: #221D1B;
+    qproperty-backgroundWarningColorDisabled: #221D1B;
+    qproperty-backgroundErrorColorDisabled: #221D1B;
+    qproperty-foregroundNominalColorDisabled: #6B5D53;
+    qproperty-foregroundWarningColorDisabled: #6B5D53;
+    qproperty-foregroundErrorColorDisabled: #6B5D53;
+}
+
+#stackedMixerArea VolumeName QLabel {
+    font-weight: 600;
+    color: var(--text);
+}
+
+#stackedMixerArea VolumeControl.volume-inactive .mixer-name {
+    color: var(--text_muted);
+}
+
+#stackedMixerArea VolumeControl #volLabel {
+    color: var(--text_muted);
+    background: transparent;
+    font-size: 10px;
+}
+
+/* slider: thin rounded track, filled in accent, round knob */
+#hVolumeWidgets VolumeControl QSlider::groove:horizontal,
+#stackedMixerArea VolumeControl.volume-inactive QSlider::groove:horizontal {
+    background: #2A2320;
+    height: 4px;
+    border-radius: 0px;
+}
+
+#hVolumeWidgets VolumeControl QSlider::sub-page:horizontal {
+    background: var(--molten2);
+    border-radius: 0px;
+}
+
+#hVolumeWidgets VolumeControl QSlider::handle:horizontal {
+    background: #F4EEE9;
+    border: none;
+    width: 6px;
+    height: 14px;
+    margin: -5px 0px;
+    border-radius: 0px;
+}
+
+#vVolumeWidgets VolumeControl QSlider::groove:vertical,
+#stackedMixerArea VolumeControl.volume-inactive QSlider::groove:vertical {
+    background: #2A2320;
+    width: 4px;
+    border-radius: 0px;
+}
+
+#vVolumeWidgets VolumeControl QSlider::add-page:vertical {
+    background: var(--molten2);
+    border-radius: 0px;
+}
+
+#vVolumeWidgets VolumeControl QSlider::handle:vertical {
+    background: #F4EEE9;
+    border: none;
+    width: 14px;
+    height: 6px;
+    margin: 0px -5px;
+    border-radius: 0px;
+}
+
+#stackedMixerArea VolumeControl QPushButton {
+    background: transparent;
+    border: none;
+}
+
+/* tighter rows */
+#hVolumeWidgets VolumeName {
+    padding: 2px 0px 0px 0px;
+}
+
+#hVolumeWidgets VolumeControl QSlider {
+    margin: 2px 0px;
+}
+
+#hVolumeWidgets #volMeterFrame {
+    margin-bottom: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Coal: sharp, high-contrast controls
+   ------------------------------------------------------------------ */
+QPushButton {
+    border-radius: 0px;
+}
+
+QPushButton:hover {
+    border-color: var(--molten3);
+}
+
+QPushButton:focus {
+    border-color: var(--molten2);
+}
+
+QLineEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border-color: var(--molten2);
+}
+
+#coalGoLiveButton,
+#coalRecordButton,
+#coalClipButton {
+    font-size: 13px;
+    padding: 9px 26px;
+}
+
+#coalGoLiveButton {
+    padding: 9px 44px;
+    border: none;
+    border-bottom: 3px solid var(--molten4);
+}
+
+#coalGoLiveButton:hover {
+    border-bottom-color: var(--molten5);
+}
+
+#coalRecordButton {
+    background-color: transparent;
+    border: 1px solid var(--grey3);
+}
+
+#coalClipButton {
+    background-color: transparent;
+    border: 1px solid var(--molten3);
+}
+
+#coalClipButton:hover,
+#coalRecordButton:hover {
+    background-color: var(--molten6);
+    border-color: var(--molten2);
+}
+
+QToolBar#coalNav QToolButton {
+    border-left: 3px solid transparent;
+    font-weight: bold;
+}
+
+QToolBar#coalNav QToolButton:hover {
+    border-left: 3px solid var(--grey3);
+}
+
+QToolBar#coalNav QToolButton:checked {
+    background-color: var(--molten6);
+    border-left: 3px solid var(--molten2);
+}
+
+/* ==================================================================
+   Coal v2 look: cards, angled buttons, viewfinder preview
+   ================================================================== */
+/* Coal: the gaps between docks are drag handles (e.g. the one above Scenes / Sources /
+   Audio Mixer resizes the preview). A faint bar so you can find them, molten on hover. */
+QMainWindow::separator {
+    background: #1F1915;
+    border: none;
+    margin: 0px;
+    width: 8px;
+    height: 8px;
+}
+
+QMainWindow::separator:hover {
+    background: var(--molten3);
+    border: none;
+    margin: 0px;
+}
+
+/* menu bar brand */
+#coalWordmark {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #F4EEE9;
+}
+
+#coalBadge {
+    color: var(--molten2);
+    border: 1px solid var(--molten3);
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+QMenuBar {
+    padding: 6px 0px;
+    border-bottom: 1px solid #241E1B;
+}
+
+/* dock cards */
+#coalDockTitleBar {
+    background: #161311;
+    border: 1px solid #2B2421;
+    border-bottom: 1px solid #2B2421;
+}
+
+#coalDockTitle {
+    font-size: 15px;
+    font-weight: bold;
+    color: #F4EEE9;
+}
+
+QToolButton#coalDockAdd {
+    background: transparent;
+    border: none;
+    padding: 2px;
+}
+
+QToolButton#coalDockAdd:hover {
+    background: var(--molten6);
+}
+
+#scenesDock QListView,
+#sourcesDock QListView,
+#stackedMixerArea {
+    background: #120F0E;
+}
+
+QDockWidget > QWidget {
+    border: 1px solid #2B2421;
+    border-top: none;
+}
+
+/* left nav: big rows, angled highlight */
+QToolBar#coalNav {
+    background-color: #0F0D0C;
+    border: 1px solid #241E1B;
+    padding: 10px 8px;
+    spacing: 4px;
+    min-width: 168px;
+}
+
+QPushButton#coalNavButton {
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-image: none;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #CFC6BF;
+    min-width: 140px;
+}
+
+QPushButton#coalNavButton:hover {
+    color: #FFFFFF;
+    background: #1E1916;
+}
+
+QPushButton#coalNavButton:checked {
+    color: #FFFFFF;
+    font-weight: bold;
+    background: transparent;
+    border-image: url(theme:Coal/nav-checked.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: 1px 4px;
+}
+
+/* selected scene / source: angled highlight */
+#scenesDock QListView::item:selected,
+#sourcesDock QListView::item:selected {
+    background: transparent;
+    border-image: url(theme:Coal/list-selected.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* angled buttons */
+#sourcePropertiesButton,
+#sourceFiltersButton,
+#coalRecordButton {
+    background: transparent;
+    border-image: url(theme:Coal/btn.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: 0px 8px;
+    color: #F4EEE9;
+}
+
+#sourcePropertiesButton:hover,
+#sourceFiltersButton:hover,
+#coalRecordButton:hover {
+    border-image: url(theme:Coal/btn-hover.png) 10 10 10 10 stretch stretch;
+    background: transparent;
+}
+
+#coalClipButton {
+    background: transparent;
+    border-image: url(theme:Coal/btn-clip.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: 0px 8px;
+    color: #F4EEE9;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#coalClipButton:hover {
+    border-image: url(theme:Coal/btn-hover.png) 10 10 10 10 stretch stretch;
+    background: transparent;
+}
+
+#coalRecordButton {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#coalGoLiveButton {
+    background: transparent;
+    border-image: url(theme:Coal/btn-accent.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: 0px 26px;
+    color: #1A0F08;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+#coalGoLiveButton:hover {
+    border-image: url(theme:Coal/btn-accent-hover.png) 10 10 10 10 stretch stretch;
+    background: transparent;
+}
+
+#coalGoLiveButton[live="true"] {
+    border-image: url(theme:Coal/btn-clip.png) 10 10 10 10 stretch stretch;
+    color: var(--molten1);
+}
+
+QToolBar#coalFooter {
+    background-color: transparent;
+    border: none;
+    padding: 4px 8px 8px 8px;
+}
+
+/* status bar */
+QStatusBar {
+    border-top: 2px solid var(--molten4);
+    background: #0B0909;
+}
+
+#coalSlashes {
+    color: var(--molten2);
+    font-size: 16px;
+    font-weight: 900;
+    font-style: italic;
+    padding-left: 10px;
+}
+
+/* mixer section headers as rows */
+QLabel#coalMixerHeaderMic,
+QLabel#coalMixerHeader {
+    color: #F4EEE9;
+    font-size: 12px;
+    padding: 10px 12px 2px 12px;
+}
+
+#scenesDock QListView::item,
+#sourcesDock QListView::item {
+    padding: 6px 8px;
+}
+
+#scenesDock QListView::item:selected {
+    background: var(--molten4);
+    border-left: 3px solid var(--molten1);
+}
+
+/* ------------------------------------------------------------------
+   Coal: action buttons under chat, mixer title buttons, meter colors
+   ------------------------------------------------------------------ */
+#coalActions {
+    background: #161311;
+    border: 1px solid #2B2421;
+}
+
+#coalGoLiveButton {
+    padding: 4px 26px;
+    font-size: 16px;
+}
+
+/* Properties / Filters in the Audio Mixer title */
+#coalDockTitleBar QPushButton {
+    font-size: 12px;
+    padding: 0px 2px;
+}
+
+/* classic level colors: green, yellow, red */
+#stackedMixerArea VolumeMeter {
+    qproperty-backgroundNominalColor: #1E2D22;
+    qproperty-backgroundWarningColor: #2F2B1A;
+    qproperty-backgroundErrorColor: #33201E;
+    qproperty-foregroundNominalColor: #3FD07A;
+    qproperty-foregroundWarningColor: #F5C542;
+    qproperty-foregroundErrorColor: #FF4D4D;
+}
+
+/* ---- Coal: overlay library ------------------------------------------ */
+QDialog#coalOverlayLibrary {
+    background: #0F0D0C;
+}
+
+#coalPageTitle {
+    font-size: 26px;
+    font-weight: 900;
+    color: #F4EEE9;
+}
+
+#coalPageSubtitle,
+#coalCardBody {
+    color: #B8ADA5;
+}
+
+QFrame#coalCard {
+    background: #161311;
+    border: 1px solid #2B2421;
+}
+
+#coalCardTitle {
+    font-size: 17px;
+    font-weight: bold;
+    color: #F4EEE9;
+}
+
+#coalTagCoal,
+#coalTag {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    letter-spacing: 1px;
+}
+
+#coalTagCoal {
+    color: #140A04;
+    background: var(--molten2);
+}
+
+#coalTag {
+    color: #CFC6BF;
+    border: 1px solid #54493F;
+}
+
+#coalCardCredit,
+#coalFieldLabel {
+    color: #8A7D73;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#coalThumb {
+    border: 1px solid #2B2421;
+}
+
+#coalInstallButton {
+    background: transparent;
+    border-image: url(theme:Coal/btn-accent.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: 0px 22px;
+    color: #1A0F08;
+    font-weight: 900;
+}
+
+#coalInstallButton:hover {
+    border-image: url(theme:Coal/btn-accent-hover.png) 10 10 10 10 stretch stretch;
+}
+
+#coalStatus {
+    color: var(--molten1);
+    font-weight: bold;
+}
+
+/* ---- CoalStudio.gg account ------------------------------------------------ */
+QToolButton#coalAccountButton {
+    background: #1A1714;
+    color: #EDE6DE;
+    border: 1px solid #3A332D;
+    padding: 6px 10px;
+    margin: 6px 12px 6px 0;
+    font-weight: 700;
+}
+QToolButton#coalAccountButton[coalPro="true"] {
+    border-color: #FF6A1A;
+    color: #FFB37A;
+}
+QToolButton#coalAccountButton::menu-indicator { image: none; width: 0; }
+QDialog#coalLoginDialog {
+    background: #0E0D0C;
+    border-top: 3px solid #FF6A1A;
+}
+QLabel#coalLoginTitle {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #EDE6DE;
+}
+QLabel#coalLoginCode {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #FF6A1A;
+    padding: 10px;
+    background: #1A1714;
+    border: 1px solid #3A332D;
+}
+QLabel#coalHealth {
+    padding: 0 12px;
+    font-weight: 600;
+}
+
+/* ---- Login: platform buttons ---------------------------------------- */
+QPushButton#coalLoginTwitch, QPushButton#coalLoginYouTube {
+    border: none;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-weight: 900;
+    padding: 0px 18px;
+    margin: 0px;
+}
+QPushButton#coalLoginTwitch { background: #9146FF; }
+QPushButton#coalLoginTwitch:hover { background: #A970FF; }
+QPushButton#coalLoginYouTube { background: #E62117; }
+QPushButton#coalLoginYouTube:hover { background: #FF3B30; }
+QPushButton#coalLoginTwitch:disabled, QPushButton#coalLoginYouTube:disabled { background: #3A3330; color: #8A817A; }
+
+/* ---- Starter banner (empty editor) ---------------------------------- */
+QFrame#coalStarterBanner {
+    background: #1F1510;
+    border: 1px solid #FF6A1A;
+    border-left: 4px solid #FF6A1A;
+    margin: 6px 6px 8px 6px;
+}
+QLabel#coalStarterText {
+    color: #EDE6DE;
+    font-size: 13px;
+}
+
+/* ---- One look for list hover / selected / focus ----------------------
+   Every row keeps a 3px left edge (transparent at rest) so nothing shifts.
+   Hover = soft ember tint + dim edge. Selected = molten fill + bright edge.
+   Selected + hover = a touch brighter. No grey boxes, no white focus outline. */
+QListView::item,
+QListWidget::item,
+QTreeView::item,
+SceneTree::item,
+SourceTree::item {
+    border: none;
+    border-left: 3px solid transparent;
+    border-image: none;
+}
+
+QListView::item:hover,
+QListWidget::item:hover,
+QTreeView::item:hover,
+SceneTree::item:hover,
+SourceTree::item:hover,
+.list-grid SceneTree::item:hover {
+    background: #2A1C14;
+    border: none;
+    border-left: 3px solid #7A3A16;
+    border-image: none;
+    color: #FFFFFF;
+}
+
+QListView::item:selected,
+QListWidget::item:selected,
+QTreeView::item:selected,
+SceneTree::item:selected,
+SourceTree::item:selected,
+#scenesDock QListView::item:selected,
+#sourcesDock QListView::item:selected,
+.list-grid SceneTree::item:selected,
+.list-grid SceneTree::item:checked {
+    background: var(--molten4);
+    border: none;
+    border-left: 3px solid var(--molten1);
+    border-image: none;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+QListView::item:selected:hover,
+QListWidget::item:selected:hover,
+QTreeView::item:selected:hover,
+SceneTree::item:selected:hover,
+SourceTree::item:selected:hover,
+#scenesDock QListView::item:selected:hover,
+#sourcesDock QListView::item:selected:hover {
+    background: var(--molten3);
+    border: none;
+    border-left: 3px solid var(--molten1);
+    border-image: none;
+}
+
+QListView::item:focus,
+QListWidget::item:focus,
+QListView::item:selected:focus,
+QListWidget::item:selected:focus {
+    border: none;
+    border-left: 3px solid var(--molten1);
+}
+
+/* Menus: hover and keyboard selection look the same */
+QMenu::item:hover,
+QMenu::item:selected {
+    background: var(--molten4);
+    border: none;
+    color: #FFFFFF;
+}
+
+/* Left nav: hover previews the selected look */
+QPushButton#coalNavButton:hover:!checked {
+    background: #2A1C14;
+    color: #FFFFFF;
+}
+
+/* ---- Source row icons: clear lock states, nothing clipped ------------ */
+SourceTreeItem .checkbox-icon,
+.checkbox-icon {
+    min-width: 18px;
+    min-height: 18px;
+    max-width: 18px;
+    max-height: 18px;
+    padding: 2px;
+    margin-left: 6px;
+    border: none;
+}
+.checkbox-icon::indicator {
+    width: 16px;
+    height: 16px;
+}
+.indicator-lock::indicator:checked,
+.indicator-lock::indicator:checked:hover {
+    image: url(theme:Coal/lock-closed.svg);
+}
+.indicator-lock::indicator:unchecked,
+.indicator-lock::indicator:unchecked:hover {
+    image: url(theme:Coal/lock-open.svg);
+}
+
+/* ==================================================================
+   Backstage (Coal's studio mode)
+   ================================================================== */
+#coalBackstageButton {
+    background-color: transparent;
+    border: 1px solid var(--grey3);
+    border-radius: 0px;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 9px 10px;
+}
+
+#coalBackstageButton:hover {
+    background-color: var(--molten6);
+    border-color: var(--molten2);
+}
+
+#coalBackstageButton:checked {
+    background-color: var(--molten6);
+    border-color: var(--molten2);
+    color: #FFFFFF;
+}
+
+#coalRecordButton,
+#coalClipButton {
+    padding: 9px 10px;
+}
+
+#coalSendLive {
+    background-color: var(--molten3);
+    border: none;
+    border-bottom: 3px solid var(--molten4);
+    border-radius: 0px;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 12px 10px;
+}
+
+#coalSendLive:hover {
+    background-color: var(--molten2);
+}
+
+#coalSendLive:disabled {
+    background-color: var(--grey5);
+    border-bottom-color: var(--grey4);
+}
+
+#coalBackstageOptions QComboBox,
+#coalBackstageOptions QSpinBox {
+    padding: 4px 6px;
+}
+
+/* ==================================================================
+   Coal: the source settings window (Properties) matches Add Source
+   ================================================================== */
+OBSBasicProperties {
+    background: #16120F;
+}
+
+OBSBasicProperties #previewFrame {
+    background: #0E0B09;
+    border: 1px solid rgba(242, 96, 15, 0.4);
+}
+
+OBSBasicProperties #propertiesFrame,
+OBSBasicProperties #propertiesFrame QScrollArea,
+OBSBasicProperties #propertiesFrame QScrollArea > QWidget > QWidget {
+    background: #1A1512;
+    border: none;
+}
+
+OBSBasicProperties #frame {
+    background: #110D0B;
+    border-top: 1px solid #2A211B;
+}
+
+OBSBasicProperties QLabel,
+OBSBasicProperties QCheckBox,
+OBSBasicProperties QRadioButton {
+    font-family: "CoalBody";
+    font-size: 14px;
+    font-weight: 600;
+    color: #D9D0C9;
+}
+
+OBSBasicProperties QComboBox,
+OBSBasicProperties QLineEdit,
+OBSBasicProperties QSpinBox,
+OBSBasicProperties QDoubleSpinBox,
+OBSBasicProperties QPlainTextEdit,
+OBSBasicProperties QTextEdit {
+    background: #0E0B09;
+    border: 1px solid #3A2F26;
+    border-radius: 0px;
+    color: #F4EEE9;
+    font-family: "CoalBody";
+    font-size: 14px;
+    font-weight: 600;
+    padding: 5px 10px;
+}
+
+OBSBasicProperties QComboBox:hover,
+OBSBasicProperties QComboBox:focus,
+OBSBasicProperties QLineEdit:focus,
+OBSBasicProperties QSpinBox:focus,
+OBSBasicProperties QDoubleSpinBox:focus,
+OBSBasicProperties QPlainTextEdit:focus,
+OBSBasicProperties QTextEdit:focus {
+    border-color: #F2600F;
+}
+
+OBSBasicProperties QComboBox QAbstractItemView {
+    background: #1A1512;
+    color: #F4EEE9;
+    border: 1px solid #3A2F26;
+    selection-background-color: #6B2806;
+}
+
+OBSBasicProperties QPushButton {
+    background: #1F1814;
+    border: 1px solid #3A2F26;
+    border-radius: 0px;
+    color: #E2D9D2;
+    font-family: "CoalBody";
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+}
+
+OBSBasicProperties QPushButton:hover {
+    border-color: #5A4A3D;
+    color: #FFFFFF;
+}
+
+OBSBasicProperties #frame QPushButton {
+    font-family: "CoalDisplay";
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    padding: 4px 18px;
+    color: #9A918A;
+    background: transparent;
+}
+
+OBSBasicProperties #frame QPushButton:default {
+    background: #F2600F;
+    border: none;
+    color: #FFFFFF;
+}
+
+OBSBasicProperties #frame QPushButton:default:hover {
+    background: #FF7A2E;
+}
+
+OBSBasicProperties QSlider::groove:horizontal {
+    background: #2A211B;
+    height: 4px;
+}
+
+OBSBasicProperties QSlider::handle:horizontal {
+    background: #F2600F;
+    width: 12px;
+    margin: -5px 0;
+}
+
+/* ==================================================================
+   Coal control deck: Layers (sources) and the Mixer
+   ================================================================== */
+SourceTree::item,
+#sourcesDock QListView::item {
+    background: #1F1814;
+    border: 1px solid #2C231D;
+    margin: 2px 4px;
+}
+
+SourceTree::item:hover,
+#sourcesDock QListView::item:hover {
+    background: #261E19;
+    border: 1px solid #4A3B30;
+}
+
+SourceTree::item:selected,
+SourceTree::item:selected:hover,
+#sourcesDock QListView::item:selected,
+#sourcesDock QListView::item:selected:hover {
+    background: #2A170C;
+    border: 1px solid #F2600F;
+    border-left: 3px solid #F2600F;
+    color: #FFFFFF;
+}
+
+SourceTreeItem {
+    min-height: 30px;
+}
+
+SourceTreeItem OBSSourceLabel {
+    font-family: "CoalBody";
+    font-size: 14px;
+    font-weight: 700;
+    color: #F4EEE9;
+}
+
+.source-icon {
+    background: rgba(242, 96, 15, 0.14);
+    border: 1px solid rgba(242, 96, 15, 0.35);
+    padding: 3px;
+    color: #FF7A2E;
+}
+
+SourceTreeItem .indicator-visibility {
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 18px;
+    max-height: 18px;
+    margin-left: 6px;
+    margin-right: 6px;
+    padding: 0px;
+}
+
+.indicator-visibility::indicator {
+    width: 28px;
+    height: 16px;
+}
+
+.indicator-visibility::indicator:checked,
+.indicator-visibility::indicator:checked:hover {
+    image: url(theme:Coal/switch-on.svg);
+}
+
+.indicator-visibility::indicator:unchecked,
+.indicator-visibility::indicator:unchecked:hover {
+    image: url(theme:Coal/switch-off.svg);
+}
+
+QPushButton#coalLayerAction {
+    background: transparent;
+    border: 1px solid #4A3B30;
+    border-radius: 0px;
+    color: #D9D0C9;
+    font-family: "CoalBody";
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    min-height: 18px;
+}
+
+QPushButton#coalLayerAction:hover {
+    border-color: #F2600F;
+    color: #FFFFFF;
+}
+
+#coalMixerRow {
+    background: #1F1814;
+    border: 1px solid #2C231D;
+    border-radius: 0px;
+}
+
+#coalMixerRow[muted="true"] {
+    border: 1px solid #5A2320;
+}
+
+QLabel#coalMixerName {
+    font-family: "CoalBody";
+    font-size: 13px;
+    font-weight: 700;
+    color: #F4EEE9;
+}
+
+QLabel#coalMixerDb {
+    font-family: "CoalBody";
+    font-size: 11px;
+    font-weight: 700;
+    color: #9A918A;
+}
+
+QLabel#coalMixerDb[muted="true"] {
+    color: #F2503F;
+    letter-spacing: 1px;
+}
+
+/* Coal: scene cards (OBSBasic_CoalDeck.cpp) need room for the thumbnail */
+SceneTree {
+    qproperty-gridItemWidth: 300;
+    qproperty-gridItemHeight: 64;
+}
+
+/* Coal: layer cards are painted by each row itself (SourceTreeItem), so the list's own item
+   boxes stay invisible and can't drift away from the row's text and buttons. */
+SourceTree::item,
+SourceTree::item:hover,
+SourceTree::item:selected,
+SourceTree::item:selected:hover,
+#sourcesDock QListView::item,
+#sourcesDock QListView::item:hover,
+#sourcesDock QListView::item:selected,
+#sourcesDock QListView::item:selected:hover {
+    background: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+SourceTreeItem {
+    min-height: 34px;
+}
+
+/* Coal: FX on each Mixer row opens that channel's audio effects */
+QPushButton#coalMixerFx {
+    background: transparent;
+    border: 1px solid #4A3B30;
+    border-radius: 0px;
+    color: #D9D0C9;
+    font-family: "CoalBody";
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0px 6px;
+    min-height: 18px;
+    max-height: 20px;
+    margin-right: 4px;
+}
+
+QPushButton#coalMixerFx:hover {
+    border-color: #F2600F;
+    color: #FFFFFF;
+}
