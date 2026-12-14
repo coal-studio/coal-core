@@ -1,7 +1,13 @@
 ﻿COAL TERMS OF SERVICE
-Last updated December 10, 2026
+Last updated December 14, 2026
 
 These terms cover Coal Desktop and CoalStudio.gg ("Coal"). By using Coal you agree to them.
+
+OPEN SOURCE
+
+The core of Coal Desktop ("Coal Core") is based on OBS Studio and is free software, licensed under the GNU General Public License, version 2 or (at your option) any later version. Its source code is at github.com/coal-studio/coal-core. Nothing in these terms limits the rights the GPL gives you to Coal Core: you may use, study, change and share it under that license.
+
+These terms cover everything else: your CoalStudio.gg account, Coal Hub and Coal's own features (such as AI clips, Coaly, themes and apps), the paid plans, and the Coal name, logos and mascot, which are Coal's trademarks and aren't covered by the GPL.
 
 YOUR ACCOUNT
 
@@ -19,7 +25,7 @@ Your streams, clips, uploads and themes stay yours. You give Coal permission to 
 
 DON'T MISUSE COAL
 
-No breaking the law, no attacking or overloading the service, no getting around plan limits, and no reselling Coal or its AI features. We can suspend accounts that do.
+No breaking the law, no attacking or overloading the service, no getting around plan limits, and no reselling CoalStudio.gg, Coal Hub, Coal's paid plans or its AI features. We can suspend accounts that do. (This doesn't apply to Coal Core, which you may share under the GPL.)
 
 AI FEATURES
 
@@ -27,7 +33,7 @@ AI clips and Coaly (the AI Assistant) can make mistakes. Check what they make be
 
 NO GUARANTEES
 
-Coal is provided "as is". We work hard to keep it running but can't promise it will always be available or error-free. As far as the law allows, we aren't liable for indirect losses such as lost revenue from a stream, and our total liability is limited to what you paid us in the last 12 months.
+Coal is provided "as is". Coal Core also comes with no warranty, as the GPL explains. We work hard to keep it running but can't promise it will always be available or error-free. As far as the law allows, we aren't liable for indirect losses such as lost revenue from a stream, and our total liability is limited to what you paid us in the last 12 months.
 
 ENDING
 

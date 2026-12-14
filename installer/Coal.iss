@@ -83,6 +83,9 @@ Type: filesandordirs; Name: "{app}\engine"
 Source: "{#Stage}\Coal\*"; DestDir: "{app}\Coal"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Coal looks for its engine (Coal Hub, AI clips) at Coal\engine, next to bin and data.
 Source: "{#Stage}\engine\*"; DestDir: "{app}\Coal\engine"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Coal Core is GPL: its license and where to get the source go next to the app.
+Source: "..\COPYING"; DestDir: "{app}"; DestName: "LICENSE (Coal Core, GPL).txt"; Flags: ignoreversion
+Source: "THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Coal"; Filename: "{app}\Coal\bin\64bit\obs64.exe"; WorkingDir: "{app}\Coal\bin\64bit"
