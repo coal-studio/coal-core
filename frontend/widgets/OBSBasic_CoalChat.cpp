@@ -33,11 +33,26 @@
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QPixmap>
 #include <QVBoxLayout>
 
 QString CoalOverlayPageUrl(const QString &fileWithQuery);
 void CoalChatLogSetSources(const QString &twitchLogin, const QString &kickSlug);
 void CoalChatLogAddYouTube(const QJsonObject &message);
+
+/* The official Twitch, YouTube and Kick logos (res/images/coal/platform-*.png), sharp at any size.
+   Null for anything else. Used by chat, Heat, Go Live and Stream Settings. */
+QPixmap CoalPlatformLogo(const QString &platform, int size, qreal dpr)
+{
+	if (platform != "twitch" && platform != "youtube" && platform != "kick")
+		return QPixmap();
+	QPixmap src(QStringLiteral(":/res/images/coal/platform-%1.png").arg(platform));
+	if (src.isNull())
+		return QPixmap();
+	QPixmap px = src.scaled(int(size * dpr), int(size * dpr), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+	px.setDevicePixelRatio(dpr);
+	return px;
+}
 
 namespace {
 
@@ -84,6 +99,9 @@ QString SignInUrlFor(const ChatSource &s)
 /* Small platform marks for the viewer pills (drawn, so they stay sharp at any scale). */
 QPixmap PlatformMark(const QString &p, int size)
 {
+	const QPixmap logo = CoalPlatformLogo(p, size, 2.0);
+	if (!logo.isNull())
+		return logo;
 	const qreal dpr = 2.0;
 	QPixmap px(int(size * dpr), int(size * dpr));
 	px.setDevicePixelRatio(dpr);

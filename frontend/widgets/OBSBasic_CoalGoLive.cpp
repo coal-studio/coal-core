@@ -49,7 +49,10 @@
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QPixmap>
 #include <QVBoxLayout>
+
+QPixmap CoalPlatformLogo(const QString &platform, int size, qreal dpr);
 
 namespace {
 
@@ -555,7 +558,14 @@ private:
 			logo->setObjectName(QStringLiteral("coalLogo"));
 			logo->setFixedSize(34, 34);
 			logo->setAlignment(Qt::AlignCenter);
-			logo->setStyleSheet(QString("background:%1;color:%2;").arg(p.color, p.ink));
+			const QPixmap mark = CoalPlatformLogo(id, 30, 2.0);
+			if (!mark.isNull()) {
+				logo->setText(QString());
+				logo->setPixmap(mark);
+				logo->setStyleSheet(QStringLiteral("background:transparent;"));
+			} else {
+				logo->setStyleSheet(QString("background:%1;color:%2;").arg(p.color, p.ink));
+			}
 			rl->addWidget(logo);
 			auto *info = new QVBoxLayout();
 			info->setSpacing(0);

@@ -27,7 +27,10 @@
 #include <QRadioButton>
 #include <QTimer>
 #include <QUrl>
+#include <QPixmap>
 #include <QVBoxLayout>
+
+QPixmap CoalPlatformLogo(const QString &platform, int size, qreal dpr);
 
 namespace {
 
@@ -106,6 +109,13 @@ QLabel *Logo(const PlatformInfo &p, QWidget *parent)
 	auto *l = new QLabel(QString(QChar(p.name[0])), parent);
 	l->setFixedSize(34, 34);
 	l->setAlignment(Qt::AlignCenter);
+	const QPixmap mark = CoalPlatformLogo(QString::fromUtf8(p.id), 30, 2.0);
+	if (!mark.isNull()) {
+		l->setText(QString());
+		l->setPixmap(mark);
+		l->setStyleSheet(QStringLiteral("background:transparent;"));
+		return l;
+	}
 	l->setStyleSheet(QString("background:%1;color:%2;font-weight:800;font-size:16px;").arg(p.color, p.ink));
 	return l;
 }

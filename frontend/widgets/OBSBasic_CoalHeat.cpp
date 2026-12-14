@@ -30,7 +30,10 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QTimer>
+#include <QPixmap>
 #include <QVBoxLayout>
+
+QPixmap CoalPlatformLogo(const QString &platform, int size, qreal dpr);
 
 void CoalHubAsk(const QString &svc, const QString &method, const QJsonObject &data,
 		std::function<void(bool, const QJsonObject &, const QString &)> done); // OBSBasic_CoalHub.cpp
@@ -55,6 +58,16 @@ QFont HeatFont(int px, int weight)
 /* The platform's mark, drawn so it stays sharp at any scale. */
 void DrawPlatform(QPainter &g, const QRectF &r, const QString &p)
 {
+	{
+		const QPixmap logo = CoalPlatformLogo(p, int(r.width() + 0.5), 2.0);
+		if (!logo.isNull()) {
+			g.save();
+			g.setRenderHint(QPainter::SmoothPixmapTransform);
+			g.drawPixmap(r, logo, QRectF(QPointF(0, 0), logo.size()));
+			g.restore();
+			return;
+		}
+	}
 	g.save();
 	g.setRenderHint(QPainter::Antialiasing);
 	const qreal s = r.width();
