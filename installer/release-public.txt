@@ -1,0 +1,2 @@
+NEW release key made in C:\Users\chadp\.coal-release. Back that folder up somewhere safe.
+PUBLIC_KEY_ONE_LINE=-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGkpoHGEcXOZIl/+Kg0DhBFWaai+k\n0N2WDyFi9cyOpWwTWhOfBvPI5TfETGzzUr7VAZub4IJPlAYnfTR/v38JYw==\n-----END PUBLIC KEY-----

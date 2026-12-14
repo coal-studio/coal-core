@@ -1,0 +1,46 @@
+﻿COAL TERMS OF SERVICE
+Last updated December 10, 2026
+
+These terms cover Coal Desktop and CoalStudio.gg ("Coal"). By using Coal you agree to them.
+
+YOUR ACCOUNT
+
+You sign in with Twitch, YouTube or Kick and are responsible for what happens on your account. You also have to follow those platforms' own rules when you stream with Coal.
+
+PLANS AND PAYMENTS
+  - Spark is free. Ember and Inferno are paid monthly or yearly through Stripe, at the prices on the Plans page.
+  - Plans renew automatically until you cancel. You can cancel any time in Manage billing; you keep the plan until the end of the period you paid for. We don't give refunds for partial periods unless the law requires it.
+  - Free trials need a card. If you don't cancel before the trial ends, the plan starts and you're charged. One trial per person.
+  - We may change prices; changes apply from your next renewal and we'll tell you first.
+
+YOUR CONTENT
+
+Your streams, clips, uploads and themes stay yours. You give Coal permission to store and process them only to provide the service to you. Only upload things you have the rights to.
+
+DON'T MISUSE COAL
+
+No breaking the law, no attacking or overloading the service, no getting around plan limits, and no reselling Coal or its AI features. We can suspend accounts that do.
+
+AI FEATURES
+
+AI clips and Coaly (the AI Assistant) can make mistakes. Check what they make before you post it.
+
+NO GUARANTEES
+
+Coal is provided "as is". We work hard to keep it running but can't promise it will always be available or error-free. As far as the law allows, we aren't liable for indirect losses such as lost revenue from a stream, and our total liability is limited to what you paid us in the last 12 months.
+
+ENDING
+
+You can stop using Coal and ask us to delete your account any time. We may end the service or an account with notice, except for serious misuse.
+
+CHANGES
+
+We may update these terms. If the change matters, we'll update the date above and tell you on the site.
+
+CONTACT
+
+coalstudio.gg@gmail.com
+
+PRIVACY
+How Coal handles your data: https://coalstudio.gg/privacy
+These terms online: https://coalstudio.gg/terms

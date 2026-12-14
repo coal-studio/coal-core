@@ -1,0 +1,26 @@
+PUBLISHING A COAL UPDATE
+========================
+
+1. Double-click "Publish Update.bat".
+2. Press Enter to take the next version number (or type one, like 0.6.0).
+3. Type what's new, one line each. Press Enter on an empty line to finish.
+   People see these lines in the "Update available" window.
+4. Wait about 5 minutes. It builds Coal, makes the installer, signs it and uploads it.
+   When it says "Coal x.y.z is out", you're done.
+
+What happens next
+- Anyone who opens Coal gets "Coal x.y.z is out. Update now / Later".
+  Update now downloads it, closes Coal, installs, and opens Coal again (about 30 seconds).
+- New people get the same installer from coalstudio.gg/download/latest.
+- It never interrupts someone who is live or recording.
+
+Everyday files in this folder
+- Build Coal.bat              build after code changes
+- Run Coal.bat                open your build (signs in to CoalStudio.gg)
+- Run Coal (localhost).bat    open your build against the local test site (Coal Website\start-localhost.bat)
+- Publish Update.bat          send an update to everyone
+- dist\                       the latest installer (older ones are cleared after each publish)
+
+Keep safe
+- C:\Users\chadp\.coal-release holds your release key. Back it up (USB stick or password manager).
+  Without it you can never publish another update to people who already have Coal.

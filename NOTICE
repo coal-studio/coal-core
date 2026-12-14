@@ -1,0 +1,213 @@
+Coal Core
+=========
+
+Coal Core is a modified version of OBS Studio 33.0.3 (https://github.com/obsproject/obs-studio),
+copyright the OBS Project contributors (see AUTHORS), licensed under the GNU General Public
+License version 2 or (at your option) any later version. See COPYING.
+
+Changes by Coal (https://coalstudio.gg), first published December 2026.
+
+Files from OBS Studio 33.0.3 that Coal changed:
+  .gitattributes
+  .gitignore
+  .github/scripts/build-macos
+  .github/scripts/build-ubuntu
+  .github/scripts/package-macos
+  .github/scripts/package-ubuntu
+  build-aux/run-clang-format
+  build-aux/run-gersemi
+  build-aux/run-swift-format
+  build-aux/steam/scripts_windows/install.bat
+  build-aux/steam/scripts_windows/uninstall.bat
+  cmake/common/bootstrap.cmake
+  cmake/common/helpers_common.cmake
+  cmake/windows/helpers.cmake
+  deps/w32-pthreads/builddmc.bat
+  docs/sphinx/make.bat
+  frontend/CMakeLists.txt
+  frontend/obs-main.cpp
+  frontend/OBSApp.cpp
+  frontend/OBSApp_Themes.cpp
+  frontend/cmake/feature-whatsnew.cmake
+  frontend/cmake/ui-utility.cmake
+  frontend/cmake/ui-widgets.cmake
+  frontend/cmake/linux/com.obsproject.Studio.desktop
+  frontend/cmake/linux/icons/obs-logo-128.png
+  frontend/cmake/linux/icons/obs-logo-256.png
+  frontend/cmake/linux/icons/obs-logo-512.png
+  frontend/cmake/templates/ui-config.h.in
+  frontend/cmake/windows/obs-studio.ico
+  frontend/cmake/windows/obs.rc.in
+  frontend/components/SourceTree.cpp
+  frontend/components/SourceTreeItem.cpp
+  frontend/components/SourceTreeItem.hpp
+  frontend/components/VolumeControl.cpp
+  frontend/data/locale/en-US.ini
+  frontend/dialogs/OBSAbout.cpp
+  frontend/dialogs/OBSBasicFilters.cpp
+  frontend/dialogs/OBSBasicFilters.hpp
+  frontend/dialogs/OBSBasicProperties.cpp
+  frontend/dialogs/OBSBasicSourceSelect.cpp
+  frontend/dialogs/OBSBasicSourceSelect.hpp
+  frontend/dialogs/OBSLogViewer.cpp
+  frontend/forms/obs.qrc
+  frontend/forms/OBSAbout.ui
+  frontend/forms/OBSBasic.ui
+  frontend/forms/images/obs.png
+  frontend/forms/images/obs_paused.png
+  frontend/forms/images/tray_active.png
+  frontend/importer/OBSImporter.cpp
+  frontend/plugin-manager/InstalledPluginRow.cpp
+  frontend/plugin-manager/PluginManager.cpp
+  frontend/plugin-manager/PluginModuleLoader_BSD.cpp
+  frontend/plugin-manager/PluginModuleLoader_Flatpak.cpp
+  frontend/plugin-manager/PluginModuleLoader_Linux.cpp
+  frontend/plugin-manager/PluginModuleLoader_Windows.cpp
+  frontend/settings/OBSBasicSettings_Stream.cpp
+  frontend/utility/CrashHandler.cpp
+  frontend/utility/CrashHandler_Windows.cpp
+  frontend/utility/MacUpdateThread.cpp
+  frontend/utility/platform-x11.cpp
+  frontend/utility/ThumbnailManager.cpp
+  frontend/utility/WhatsNewInfoThread.cpp
+  frontend/widgets/AudioMixer.cpp
+  frontend/widgets/AudioMixer.hpp
+  frontend/widgets/OBSBasic.cpp
+  frontend/widgets/OBSBasic.hpp
+  frontend/widgets/OBSBasic_ContextToolbar.cpp
+  frontend/widgets/OBSBasic_Docks.cpp
+  frontend/widgets/OBSBasic_Hotkeys.cpp
+  frontend/widgets/OBSBasic_MainControls.cpp
+  frontend/widgets/OBSBasic_Profiles.cpp
+  frontend/widgets/OBSBasic_SceneCollections.cpp
+  frontend/widgets/OBSBasic_SceneItems.cpp
+  frontend/widgets/OBSBasic_Scenes.cpp
+  frontend/widgets/OBSBasic_Streaming.cpp
+  frontend/widgets/OBSBasic_StudioMode.cpp
+  frontend/widgets/OBSBasic_Transitions.cpp
+  libobs-d3d11/d3d11-shader.cpp
+  libobs-d3d11/d3d11-subsystem.cpp
+  plugins/obs-outputs/mp4-mux.c
+
+Files Coal added:
+  Build Coal.bat
+  Build Coal.ps1
+  COAL.md
+  HOW TO PUBLISH AN UPDATE.txt
+  Publish Update.bat
+  branding/coal-128.png
+  branding/coal-256.png
+  branding/coal-512.png
+  branding/coal-logo-source.png
+  branding/coal-logo-v2.png
+  branding/coal-logo.png
+  branding/coal-paused-256.png
+  branding/coal.ico
+  branding/screenshot-layout.png
+  cmake/.CMakeBuildNumber
+  frontend/data/fonts/CoalBody-Bold.ttf
+  frontend/data/fonts/CoalBody-Regular.ttf
+  frontend/data/fonts/CoalDisplay.ttf
+  frontend/data/fonts/OFL-Rajdhani.txt
+  frontend/data/fonts/OFL-Teko.txt
+  frontend/data/themes/Coal_Molten.ovt
+  frontend/data/themes/Coal/btn-accent-hover.png
+  frontend/data/themes/Coal/btn-accent.png
+  frontend/data/themes/Coal/btn-clip.png
+  frontend/data/themes/Coal/btn-hover.png
+  frontend/data/themes/Coal/btn-pressed.png
+  frontend/data/themes/Coal/btn.png
+  frontend/data/themes/Coal/list-selected.png
+  frontend/data/themes/Coal/lock-closed.svg
+  frontend/data/themes/Coal/lock-open.svg
+  frontend/data/themes/Coal/nav-checked.png
+  frontend/data/themes/Coal/switch-off.svg
+  frontend/data/themes/Coal/switch-on.svg
+  frontend/forms/images/coal/alerts.svg
+  frontend/forms/images/coal/apps.svg
+  frontend/forms/images/coal/backstage.svg
+  frontend/forms/images/coal/brand.png
+  frontend/forms/images/coal/chat-accent.svg
+  frontend/forms/images/coal/chat.svg
+  frontend/forms/images/coal/clip-it.svg
+  frontend/forms/images/coal/clips.svg
+  frontend/forms/images/coal/dashboard.svg
+  frontend/forms/images/coal/editor.svg
+  frontend/forms/images/coal/game.svg
+  frontend/forms/images/coal/gear.svg
+  frontend/forms/images/coal/go-live.svg
+  frontend/forms/images/coal/mascot_foreL.png
+  frontend/forms/images/coal/mascot_foreR.png
+  frontend/forms/images/coal/mascot_head.png
+  frontend/forms/images/coal/mascot_legL.png
+  frontend/forms/images/coal/mascot_legR.png
+  frontend/forms/images/coal/mascot_torso.png
+  frontend/forms/images/coal/mascot_upperL.png
+  frontend/forms/images/coal/mascot_upperR.png
+  frontend/forms/images/coal/mic.svg
+  frontend/forms/images/coal/mixer.svg
+  frontend/forms/images/coal/overlays.svg
+  frontend/forms/images/coal/plus.svg
+  frontend/forms/images/coal/record.svg
+  frontend/forms/images/coal/scenes.svg
+  frontend/forms/images/coal/settings.svg
+  frontend/forms/images/coal/sources.svg
+  frontend/forms/images/coal/speaker-off.svg
+  frontend/forms/images/coal/speaker.svg
+  frontend/utility/CoalAccount.cpp
+  frontend/utility/CoalAccount.hpp
+  frontend/utility/CoalApps.cpp
+  frontend/utility/CoalApps.hpp
+  frontend/utility/CoalAudio.hpp
+  frontend/utility/CoalUpdateKey.h
+  frontend/widgets/CoalAppUi.hpp
+  frontend/widgets/CoalFlowLayout.hpp
+  frontend/widgets/CoalMascot.cpp
+  frontend/widgets/CoalMascot.hpp
+  frontend/widgets/OBSBasic_Coal.cpp
+  frontend/widgets/OBSBasic_CoalAppStore.cpp
+  frontend/widgets/OBSBasic_CoalAudio.cpp
+  frontend/widgets/OBSBasic_CoalBackstage.cpp
+  frontend/widgets/OBSBasic_CoalCaptions.cpp
+  frontend/widgets/OBSBasic_CoalChat.cpp
+  frontend/widgets/OBSBasic_CoalDeck.cpp
+  frontend/widgets/OBSBasic_CoalExtras.cpp
+  frontend/widgets/OBSBasic_CoalGoLive.cpp
+  frontend/widgets/OBSBasic_CoalHeat.cpp
+  frontend/widgets/OBSBasic_CoalHub.cpp
+  frontend/widgets/OBSBasic_CoalHubKit.cpp
+  frontend/widgets/OBSBasic_CoalHubTools.cpp
+  frontend/widgets/OBSBasic_CoalHud.cpp
+  frontend/widgets/OBSBasic_CoalImport.cpp
+  frontend/widgets/OBSBasic_CoalMixer.cpp
+  frontend/widgets/OBSBasic_CoalMyClips.cpp
+  frontend/widgets/OBSBasic_CoalOverlays.cpp
+  frontend/widgets/OBSBasic_CoalPages.cpp
+  frontend/widgets/OBSBasic_CoalSourcePicker.cpp
+  frontend/widgets/OBSBasic_CoalStreamSettings.cpp
+  frontend/widgets/OBSBasic_CoalTitleBar.cpp
+  frontend/widgets/OBSBasic_CoalVertical.cpp
+  installer/coal.ico
+  installer/Coal.iss
+  installer/Release-Coal.ps1
+  installer/release-public.txt
+  installer/release-tool.mjs
+  installer/small-110.png
+  installer/small-55.png
+  installer/small-83.png
+  installer/terms.txt
+  installer/wizard-164.png
+  installer/wizard-246.png
+  installer/wizard-328.png
+  tools/coal-clipper/clip.bat
+  tools/coal-clipper/coal_clipper.py
+  tools/coal-clipper/README.md
+  tools/coal-clipper/setup_gpu.bat
+  tools/coal-clipper/test/make_test_vod.py
+
+plugins/obs-browser, plugins/obs-websocket and deps/libdshowcapture are included as source
+(from the OBS Project's repositories), each under its own license file.
+
+Coal Hub (Coal's features that run as a separate program) and the CoalStudio.gg service are
+not part of Coal Core and are not covered by this license. The Coal name, logos and mascot are
+trademarks of Coal and are replaced with placeholders in this repository (see TRADEMARKS.md).

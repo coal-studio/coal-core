@@ -56,3 +56,19 @@ build-aux/flatpak-github-action-modified-*
 !/COAL.md
 !/CLAUDE.md
 !/ROADMAP.md
+
+# Coal Core (public repo): also keep these
+!/installer/
+!/additional_install_files/
+!/tools/
+!/NOTICE
+!/README.md
+!/TRADEMARKS.md
+!/SECURITY.md
+!/Build Coal.bat
+!/Build Coal.ps1
+!/Publish Update.bat
+!/HOW TO PUBLISH AN UPDATE.txt
+!/.cirrus.yml
+!/.git-blame-ignore-revs
+!/.gitattributes
