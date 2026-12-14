@@ -482,6 +482,7 @@ public slots:
 
 	void ClearContextBar();
 	void UpdateContextBar(bool force = false);
+	void CoalUpdateEnhanceButton(obs_source_t *source);
 	void UpdateContextBarDeferred(bool force = false);
 	void UpdateContextBarVisibility();
 

@@ -14,7 +14,7 @@
 ******************************************************************************/
 #pragma once
 
-#define COAL_VERSION "0.5.9"
+#define COAL_VERSION "0.6.0"
 
 /* Where Coal logs in when COAL_API_BASE isn't set: the live site.
    "Run Coal (localhost).bat" overrides it with COAL_API_BASE=http://localhost:8787 for local testing. */

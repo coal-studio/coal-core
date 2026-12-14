@@ -1,0 +1,121 @@
+// Coal Enhance: denoise + sharpen + light + color in one pass (see coal-enhance-filter.c).
+uniform float4x4 ViewProj;
+uniform texture2d image;
+
+uniform float denoise;
+uniform float sharpen;
+uniform float light;
+uniform float color_boost;
+uniform float2 texel;
+
+sampler_state def_sampler {
+	Filter   = Linear;
+	AddressU = Clamp;
+	AddressV = Clamp;
+};
+
+struct VertInOut {
+	float4 pos : POSITION;
+	float2 uv  : TEXCOORD0;
+};
+
+VertInOut VSDefault(VertInOut vert_in)
+{
+	VertInOut vert_out;
+	vert_out.pos = mul(float4(vert_in.pos.xyz, 1.0), ViewProj);
+	vert_out.uv = vert_in.uv;
+	return vert_out;
+}
+
+// The filter is sRGB-aware, so samples arrive linear. Work in gamma space and convert back.
+float3 to_gamma(float3 c)
+{
+	c = max(c, float3(0.0, 0.0, 0.0));
+	return lerp(c * 12.92, 1.055 * pow(c, float3(1.0 / 2.4, 1.0 / 2.4, 1.0 / 2.4)) - 0.055, step(float3(0.0031308, 0.0031308, 0.0031308), c));
+}
+
+float3 to_linear(float3 c)
+{
+	c = saturate(c);
+	return lerp(c / 12.92, pow((c + 0.055) / 1.055, float3(2.4, 2.4, 2.4)), step(float3(0.04045, 0.04045, 0.04045), c));
+}
+
+float luma(float3 c)
+{
+	return dot(c, float3(0.2126, 0.7152, 0.0722));
+}
+
+float3 tap(float2 uv)
+{
+	float4 s = image.Sample(def_sampler, uv);
+	return to_gamma(s.rgb / max(s.a, 0.0001));
+}
+
+float4 PSEnhance(VertInOut vert_in) : TARGET
+{
+	float4 src = image.Sample(def_sampler, vert_in.uv);
+	float a = src.a;
+	float3 c = to_gamma(src.rgb / max(a, 0.0001));
+	float yc = luma(c);
+
+	// 1. Denoise: 3x3 bilateral on luma difference (wider range as denoise goes up).
+	float sigma = 0.035 + 0.07 * denoise;
+	float inv2s2 = 1.0 / (2.0 * sigma * sigma);
+	float3 n0 = tap(vert_in.uv + float2(-1.0, -1.0) * texel);
+	float d0 = luma(n0) - yc;
+	float w0 = 0.7 * exp(-d0 * d0 * inv2s2);
+	float3 n1 = tap(vert_in.uv + float2(0.0, -1.0) * texel);
+	float d1 = luma(n1) - yc;
+	float w1 = 1.0 * exp(-d1 * d1 * inv2s2);
+	float3 n2 = tap(vert_in.uv + float2(1.0, -1.0) * texel);
+	float d2 = luma(n2) - yc;
+	float w2 = 0.7 * exp(-d2 * d2 * inv2s2);
+	float3 n3 = tap(vert_in.uv + float2(-1.0, 0.0) * texel);
+	float d3 = luma(n3) - yc;
+	float w3 = 1.0 * exp(-d3 * d3 * inv2s2);
+	float3 n4 = tap(vert_in.uv + float2(1.0, 0.0) * texel);
+	float d4 = luma(n4) - yc;
+	float w4 = 1.0 * exp(-d4 * d4 * inv2s2);
+	float3 n5 = tap(vert_in.uv + float2(-1.0, 1.0) * texel);
+	float d5 = luma(n5) - yc;
+	float w5 = 0.7 * exp(-d5 * d5 * inv2s2);
+	float3 n6 = tap(vert_in.uv + float2(0.0, 1.0) * texel);
+	float d6 = luma(n6) - yc;
+	float w6 = 1.0 * exp(-d6 * d6 * inv2s2);
+	float3 n7 = tap(vert_in.uv + float2(1.0, 1.0) * texel);
+	float d7 = luma(n7) - yc;
+	float w7 = 0.7 * exp(-d7 * d7 * inv2s2);
+	float wsum = 1.0 + w0 + w1 + w2 + w3 + w4 + w5 + w6 + w7;
+	float3 acc = c + n0 * w0 + n1 * w1 + n2 * w2 + n3 * w3 + n4 * w4 + n5 * w5 + n6 * w6 + n7 * w7;
+	float3 box = c + n0 + n1 + n2 + n3 + n4 + n5 + n6 + n7;
+	float3 col = lerp(c, acc / wsum, saturate(denoise * 1.5));
+	box /= 9.0;
+
+	// 2. Sharpen: unsharp mask against the 3x3 average, limited so edges don't get halos.
+	float3 detail = clamp(col - box, -0.06, 0.06);
+	col += detail * sharpen * 2.2;
+
+	// 3. Light: lift shadows a little, then a soft S-curve for depth.
+	float y = saturate(luma(col));
+	col += light * 0.10 * (1.0 - y) * (1.0 - y) * (1.0 - col);
+	col = saturate(col);
+	float3 s_curve = col * col * (3.0 - 2.0 * col);
+	col = lerp(col, s_curve, 0.22 * light);
+
+	// 4. Color: vibrance (dull colors get more boost than saturated ones).
+	float y2 = luma(col);
+	float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
+	float amount = color_boost * 0.45 * (1.0 - saturate(sat));
+	col = lerp(float3(y2, y2, y2), col, 1.0 + amount);
+
+	return float4(to_linear(col) * a, a);
+}
+
+technique Draw
+{
+	pass
+	{
+		vertex_shader = VSDefault(vert_in);
+		pixel_shader  = PSEnhance(vert_in);
+	}
+}

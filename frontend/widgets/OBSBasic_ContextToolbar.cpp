@@ -34,6 +34,69 @@
 
 #include <qt-wrappers.hpp>
 
+#include <QHBoxLayout>
+#include <QPushButton>
+
+/* ---- Coal Enhance: one-click webcam clean-up (plugins/obs-filters/coal-enhance-filter.c) ---- */
+static constexpr const char *kCoalEnhanceId = "coal_enhance_filter";
+
+bool CoalIsCameraSource(obs_source_t *source)
+{
+	const char *id = source ? obs_source_get_unversioned_id(source) : nullptr;
+	return id && (strcmp(id, "dshow_input") == 0 || strcmp(id, "av_capture_input") == 0 ||
+		      strcmp(id, "macos-avcapture") == 0 || strcmp(id, "v4l2_input") == 0);
+}
+
+/* The Enhance filter on this source (a new reference), or nullptr. */
+obs_source_t *CoalFindEnhance(obs_source_t *source)
+{
+	if (!source)
+		return nullptr;
+	obs_source_t *found = nullptr;
+	obs_source_enum_filters(
+		source,
+		[](obs_source_t *, obs_source_t *filter, void *param) {
+			auto **out = static_cast<obs_source_t **>(param);
+			if (!*out && strcmp(obs_source_get_unversioned_id(filter), kCoalEnhanceId) == 0)
+				*out = obs_source_get_ref(filter);
+		},
+		&found);
+	return found;
+}
+
+bool CoalEnhanceOn(obs_source_t *source)
+{
+	OBSSourceAutoRelease f = CoalFindEnhance(source);
+	return f && obs_source_enabled(f);
+}
+
+/* Turn Enhance on (adds the filter the first time, keeps the user's slider tweaks after that) or off. */
+bool CoalSetEnhance(obs_source_t *source, bool on, double strength)
+{
+	if (!source)
+		return false;
+	OBSSourceAutoRelease f = CoalFindEnhance(source);
+	if (!f) {
+		if (!on)
+			return true;
+		OBSDataAutoRelease s = obs_data_create();
+		if (strength >= 0.0)
+			obs_data_set_double(s, "strength", strength);
+		f = obs_source_create(kCoalEnhanceId, "Enhance", s, nullptr);
+		if (!f)
+			return false;
+		obs_source_filter_add(source, f);
+		return true;
+	}
+	if (on && strength >= 0.0) {
+		OBSDataAutoRelease s = obs_data_create();
+		obs_data_set_double(s, "strength", strength);
+		obs_source_update(f, s);
+	}
+	obs_source_set_enabled(f, on);
+	return true;
+}
+
 void OBSBasic::copyActionsDynamicProperties()
 {
 	// Themes need the QAction dynamic properties
@@ -203,6 +266,43 @@ std::optional<QWidget *> OBSBasic::createContextBarWidget(obs_source_t *source)
 	return std::nullopt;
 }
 
+/* The "Enhance" toggle next to Effects: only for cameras. */
+void OBSBasic::CoalUpdateEnhanceButton(obs_source_t *source)
+{
+	auto *btn = ui->contextContainer->findChild<QPushButton *>(QStringLiteral("coalEnhanceButton"));
+	if (!btn) {
+		auto *row = qobject_cast<QHBoxLayout *>(ui->sourceFiltersButton->parentWidget()
+								? ui->sourceFiltersButton->parentWidget()->layout()
+								: nullptr);
+		if (!row)
+			return;
+		btn = new QPushButton(ui->sourceFiltersButton->parentWidget());
+		btn->setObjectName(QStringLiteral("coalEnhanceButton"));
+		btn->setCheckable(true);
+		btn->setCursor(Qt::PointingHandCursor);
+		btn->setToolTip(QStringLiteral("Enhance: cleans up grain, sharpens, lifts the light and adds a little color. "
+					       "Fine-tune it in Effects."));
+		btn->setStyleSheet(QStringLiteral(
+			"QPushButton#coalEnhanceButton { padding: 2px 10px; }"
+			"QPushButton#coalEnhanceButton:checked { color: #FF8A3D; border: 1px solid #FF6A1A; }"));
+		row->insertWidget(row->indexOf(ui->sourceFiltersButton) + 1, btn);
+		connect(btn, &QPushButton::clicked, this, [this, btn](bool on) {
+			OBSSceneItem item = GetCurrentSceneItem();
+			obs_source_t *src = item ? obs_sceneitem_get_source(item) : nullptr;
+			if (!src || !CoalSetEnhance(src, on, -1.0))
+				btn->setChecked(false);
+			btn->setText(btn->isChecked() ? QStringLiteral("Enhanced") : QStringLiteral("Enhance"));
+		});
+	}
+	const bool camera = CoalIsCameraSource(source);
+	btn->setVisible(camera);
+	if (camera) {
+		const bool on = CoalEnhanceOn(source);
+		btn->setChecked(on);
+		btn->setText(on ? QStringLiteral("Enhanced") : QStringLiteral("Enhance"));
+	}
+}
+
 void OBSBasic::UpdateContextBar(bool force)
 {
 	SourceToolBarActionsSetEnabled();
@@ -270,7 +370,9 @@ void OBSBasic::UpdateContextBar(bool force)
 
 		ui->sourceFiltersButton->setEnabled(true);
 		ui->sourcePropertiesButton->setEnabled(obs_source_configurable(source));
+		CoalUpdateEnhanceButton(source);
 	} else {
+		CoalUpdateEnhanceButton(nullptr);
 		ClearContextBar();
 		ui->contextSourceIcon->hide();
 		ui->contextSourceIconSpacer->show();

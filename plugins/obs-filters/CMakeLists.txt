@@ -8,6 +8,7 @@ target_sources(
   PRIVATE
     async-delay-filter.c
     chroma-key-filter.c
+    coal-enhance-filter.c
     color-correction-filter.c
     color-grade-filter.c
     color-key-filter.c
