@@ -45,6 +45,9 @@ void CoalHubEmit(const QString &event, const QJsonObject &data);
 void CoalAppStoreOpen(const QString &slug);
 int CoalCameraScore(const QString &deviceName);
 void CoalWebcamDefaults(obs_data_t *s);
+bool CoalIsCameraSource(obs_source_t *source);     // OBSBasic_ContextToolbar.cpp
+obs_source_t *CoalFindEnhance(obs_source_t *source); // (a new reference, or nullptr)
+bool CoalEnhanceOn(obs_source_t *source);
 
 namespace {
 
@@ -508,6 +511,40 @@ bool OBSBasic::CoalHubTool(const QString &req, const QJsonObject &d, std::functi
 		o["enabled"] = obs_source_enabled(src);
 		o["filters"] = int(obs_source_filter_count(src));
 		o["video"] = bool(obs_source_get_output_flags(src) & OBS_SOURCE_VIDEO);
+		return done(o);
+	}
+	if (req == "coal.enhance") {
+		// The Enhance filter's own measurements of a webcam (plugins/obs-filters/coal-enhance-filter.c), read on
+		// this PC. "measure": N also times the GPU work for the next N frames. Changing the filter itself is done
+		// with the normal filter requests.
+		OBSSourceAutoRelease src = SourceByName(d["source"]);
+		if (!src)
+			return fail("no such source");
+		OBSSourceAutoRelease filter = CoalFindEnhance(src);
+		QJsonObject o{{"camera", CoalIsCameraSource(src)},
+			      {"present", filter.Get() != nullptr},
+			      {"on", CoalEnhanceOn(src)},
+			      {"showing", obs_source_showing(src)},
+			      {"width", int(obs_source_get_width(src))},
+			      {"height", int(obs_source_get_height(src))},
+			      {"lagged_frames", int(obs_get_lagged_frames())},
+			      {"total_frames", int(obs_get_total_frames())}};
+		if (proc_handler_t *ph = filter ? obs_source_get_proc_handler(filter) : nullptr) {
+			if (d.contains("measure")) {
+				calldata_t m = {};
+				calldata_set_int(&m, "frames", d["measure"].toInt(10));
+				proc_handler_call(ph, "coal_enhance_measure", &m);
+				calldata_free(&m);
+			}
+			calldata_t cd = {};
+			if (proc_handler_call(ph, "coal_enhance_stats", &cd)) {
+				const char *json = calldata_string(&cd, "json");
+				o["stats"] = QJsonDocument::fromJson(QByteArray(json ? json : "{}")).object();
+			}
+			calldata_free(&cd);
+		}
+		if (d["refresh_toolbar"].toBool())
+			UpdateContextBar(true);
 		return done(o);
 	}
 	if (req == "coal.gameHook") {

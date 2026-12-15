@@ -67,7 +67,10 @@ obs_source_t *CoalFindEnhance(obs_source_t *source)
 bool CoalEnhanceOn(obs_source_t *source)
 {
 	OBSSourceAutoRelease f = CoalFindEnhance(source);
-	return f && obs_source_enabled(f);
+	if (!f || !obs_source_enabled(f))
+		return false;
+	OBSDataAutoRelease s = obs_source_get_settings(f);
+	return !obs_data_get_bool(s, "bypass");
 }
 
 /* Turn Enhance on (adds the filter the first time, keeps the user's slider tweaks after that) or off. */
@@ -88,9 +91,11 @@ bool CoalSetEnhance(obs_source_t *source, bool on, double strength)
 		obs_source_filter_add(source, f);
 		return true;
 	}
-	if (on && strength >= 0.0) {
+	if (on) {
 		OBSDataAutoRelease s = obs_data_create();
-		obs_data_set_double(s, "strength", strength);
+		if (strength >= 0.0)
+			obs_data_set_double(s, "strength", strength);
+		obs_data_set_bool(s, "bypass", false);
 		obs_source_update(f, s);
 	}
 	obs_source_set_enabled(f, on);
@@ -280,8 +285,9 @@ void OBSBasic::CoalUpdateEnhanceButton(obs_source_t *source)
 		btn->setObjectName(QStringLiteral("coalEnhanceButton"));
 		btn->setCheckable(true);
 		btn->setCursor(Qt::PointingHandCursor);
-		btn->setToolTip(QStringLiteral("Enhance: cleans up grain, sharpens, lifts the light and adds a little color. "
-					       "Fine-tune it in Effects."));
+		btn->setToolTip(QStringLiteral("Enhance: measures your camera and cleans up grain, lifts a dark picture, fixes a "
+					       "slight color tint and sharpens. A picture that already looks good is left almost "
+					       "alone. Fine-tune it in Effects, or ask Coaly."));
 		btn->setStyleSheet(QStringLiteral(
 			"QPushButton#coalEnhanceButton { padding: 2px 10px; }"
 			"QPushButton#coalEnhanceButton:checked { color: #FF8A3D; border: 1px solid #FF6A1A; }"));
