@@ -26,6 +26,7 @@
 #include <memory>
 #include <vector>
 
+#include <QEvent>
 #include <QBuffer>
 #include <QDesktopServices>
 #include <QDir>
@@ -924,6 +925,29 @@ bool OBSBasic::CoalHubTool(const QString &req, const QJsonObject &d, std::functi
 }
 
 /* ---- Coaly's window: the Hub's "coaly" page (F1, the AI Assistant menu or the mascot) ---- */
+/* Closing a top-level Qt window destroys its native window, and the embedded browser's child window with it;
+ * showing it again then fails ("Failed to create platform window") and Coaly comes back black or not at all.
+ * So the X button only hides the window: nothing is destroyed and the chat is still there when it reopens.
+ * Closes Coal itself asks for (shutting down) are left alone. */
+namespace {
+class CoalHideOnClose : public QObject {
+public:
+	using QObject::QObject;
+
+protected:
+	bool eventFilter(QObject *o, QEvent *e) override
+	{
+		if (e->type() == QEvent::Close && e->spontaneous()) {
+			if (auto *w = qobject_cast<QWidget *>(o))
+				w->hide();
+			e->ignore();
+			return true;
+		}
+		return QObject::eventFilter(o, e);
+	}
+};
+} // namespace
+
 void OBSBasic::CoalSetupAssistantDock()
 {
 	if (coalAssistantDock)
@@ -932,6 +956,7 @@ void OBSBasic::CoalSetupAssistantDock()
 	win->setObjectName(QStringLiteral("coalAssistantWindow"));
 	win->setWindowTitle(QStringLiteral("Coaly · AI Assistant"));
 	win->setAttribute(Qt::WA_DeleteOnClose, false);
+	win->installEventFilter(new CoalHideOnClose(win));
 	win->setStyleSheet(QStringLiteral("#coalAssistantWindow { background: #16120F; }"));
 	auto *l = new QVBoxLayout(win);
 	l->setContentsMargins(0, 0, 0, 0);
